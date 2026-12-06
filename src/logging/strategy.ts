@@ -62,7 +62,7 @@ export interface HostInfo {
  */
 export interface LogStrategy {
   /** Resource-level ECS fields shared by every document this process emits. */
-  readonly resource: Partial<Ecs>;
+  resource: Partial<Ecs>;
   /** The destination documents are written to. */
   readonly sink: LogSink;
 }
