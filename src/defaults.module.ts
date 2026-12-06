@@ -56,7 +56,7 @@ export class DefaultsModule {
     consumer.apply(RequestIdMiddleware).forRoutes('*');
   }
 
-  static register(options: DefaultsOptions) {
+  register(options: DefaultsOptions) {
     const imports = [
       SettingsModule.register(options.secrets ?? new EnvSecretsSource()),
       NodeModule,
