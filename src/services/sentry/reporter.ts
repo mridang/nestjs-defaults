@@ -113,9 +113,7 @@ export abstract class NoopSentryReporter implements SentryReporter {
     return undefined;
   }
 
-  captureMessage(): void {
-    return undefined;
-  }
+  abstract captureMessage(): void;
 
   addBreadcrumb(): void {
     return undefined;
