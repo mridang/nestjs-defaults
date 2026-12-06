@@ -12,7 +12,7 @@ import type { Ecs } from '@elastic/ecs';
  * knowledge about streams, `process`, or `console`, and lets each runtime pick
  * the mechanism it indexes best.
  */
-export interface LogSink<T = Ecs> {
+export interface LogSink<T extends object = Ecs> {
   /**
    * Emit one ECS document.
    * @param entry - The complete ECS log document to write.
