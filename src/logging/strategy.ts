@@ -50,6 +50,7 @@ export interface HostInfo {
   platform(): string;
   /** Operating system version string. */
   version(): string;
+  uptime(): number;
 }
 
 /**
