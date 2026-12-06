@@ -201,7 +201,7 @@ export class BetterLogger implements LoggerService {
    * this.write('log', 'Started', ['Bootstrap']);
    * ```
    */
-  private write(
+  write(
     level: LogLevel,
     message: unknown,
     optionalParams: unknown[],
