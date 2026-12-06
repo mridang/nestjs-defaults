@@ -1,5 +1,5 @@
 /**
- * @file Root Nest module that wires the default services, controllers and interceptors together.
+ * @file Root Nest module that wires the default services, controllers and interceptors.
  */
 import { Global, MiddlewareConsumer, Module } from '@nestjs/common';
 import { APP_INTERCEPTOR } from '@nestjs/core';
