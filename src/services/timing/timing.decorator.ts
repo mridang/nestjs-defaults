@@ -20,7 +20,7 @@ import { getAsyncLocalStorage } from './timing.interceptor.js';
  * }
  * ```
  */
-function serverTiming(key: string, description?: string) {
+function serverTiming(key: string) {
   return function serverTimingDecorator(
     _target: unknown,
     propertyKey: string,
