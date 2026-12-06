@@ -97,7 +97,7 @@ export class BetterLogger implements LoggerService {
    * logger.log('Order placed', 'OrdersService');
    * ```
    */
-  protected log(message: unknown, ...optionalParams: unknown[]): void {
+  private log(message: unknown, ...optionalParams: unknown[]): void {
     this.write('log', message, optionalParams);
   }
 
