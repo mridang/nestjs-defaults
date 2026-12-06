@@ -44,7 +44,7 @@ export interface DefaultsOptions {
    * Workers Cache API, keyed by release. Default none. Requests carrying a
    * cookie or authorization header are never cached.
    */
-  cachedPaths?: readonly string[];
+  readonly cachedPaths?: readonly string[];
   tenant: string;
   logLevel?: string;
 }
