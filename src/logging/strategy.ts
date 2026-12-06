@@ -191,7 +191,7 @@ export interface SelectStrategyOptions {
  */
 export function selectStrategy(
   options: Pick<SelectStrategyOptions, 'env'> = {},
-): LogStrategy {
+): Required<LogStrategy> {
   const env = options.env ?? process.env;
   const host = options.host ?? os;
   const onWorkers = options.onCloudflareWorkers ?? ON_CLOUDFLARE_WORKERS;
