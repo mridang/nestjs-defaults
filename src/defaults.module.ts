@@ -52,7 +52,7 @@ export interface DefaultsOptions {
 @Global()
 @Module({})
 export class DefaultsModule {
-  configure(consumer: MiddlewareConsumer) {
+  static configure(consumer: MiddlewareConsumer) {
     consumer.apply(RequestIdMiddleware).forRoutes('*');
   }
 
