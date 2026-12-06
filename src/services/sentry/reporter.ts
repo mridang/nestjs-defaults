@@ -196,7 +196,7 @@ const DEFAULT_LOADERS: SentrySdkLoaders = {
  */
 export async function createSentryReporter(
   settings: SentryReporterOptions,
-  loaders: SentrySdkLoaders = DEFAULT_LOADERS,
+  loaders: SentrySdkLoaders,
 ): Promise<SentryReporter> {
   if (!options.dsn || options.enabled === false) {
     return new NoopSentryReporter();
