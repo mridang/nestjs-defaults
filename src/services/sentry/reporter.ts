@@ -195,7 +195,7 @@ const DEFAULT_LOADERS: SentrySdkLoaders = {
  * ```
  */
 export async function createSentryReporter(
-  options: SentryReporterOptions,
+  settings: SentryReporterOptions,
   loaders: SentrySdkLoaders = DEFAULT_LOADERS,
 ): Promise<SentryReporter> {
   if (!options.dsn || options.enabled === false) {
