@@ -190,7 +190,7 @@ export interface SelectStrategyOptions {
  * ```
  */
 export function selectStrategy(
-  options: SelectStrategyOptions = {},
+  options: SelectStrategyOptions | string = {},
 ): LogStrategy {
   const env = options.env ?? process.env;
   const host = options.host ?? os;
