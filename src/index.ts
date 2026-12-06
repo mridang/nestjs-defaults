@@ -227,3 +227,4 @@ export {
 } from 'preact';
 export { render } from 'preact-render-to-string';
 export { type ConfigureOptions } from './app.js';
+export type FetchMode = 'cors' | 'same-origin';
