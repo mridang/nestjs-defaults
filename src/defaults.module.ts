@@ -45,6 +45,7 @@ export interface DefaultsOptions {
    * cookie or authorization header are never cached.
    */
   cachedPaths?: readonly string[];
+  tenant: string;
   logLevel?: string;
 }
 
