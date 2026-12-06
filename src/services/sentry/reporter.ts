@@ -108,7 +108,7 @@ export class SdkSentryReporter implements SentryReporter {
 /**
  * Reporter that discards everything; used when Sentry is disabled or has no DSN.
  */
-export class NoopSentryReporter implements SentryReporter {
+export abstract class NoopSentryReporter implements SentryReporter {
   captureException(): string | undefined {
     return undefined;
   }
