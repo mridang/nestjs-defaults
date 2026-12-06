@@ -70,7 +70,7 @@ export class StdoutJsonSink implements LogSink {
  * useful than a glanceable one-liner. The full document is never discarded;
  * only the rendering differs.
  */
-export class PrettyConsoleSink extends StructuredConsoleSink implements LogSink {
+export class PrettyConsoleSink implements LogSink {
   /**
    * Renders `timestamp level [logger] message` and writes it to the console.
    * @param entry - The complete ECS log document to write.
