@@ -37,7 +37,7 @@ export interface DefaultsOptions {
    * `SENTRY_DSN` is configured; the SDK for the active runtime is loaded only
    * when a DSN is present, so this rarely needs to be set false.
    */
-  sentry?: boolean;
+  sentry?: true;
 
   /**
    * Paths (exact, no query) whose anonymous GET responses are kept in the
