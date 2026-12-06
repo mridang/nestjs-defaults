@@ -30,7 +30,7 @@ export interface DefaultsOptions {
    * Set false on runtimes without a local filesystem (e.g. Cloudflare Workers,
    * where the Workers `assets` binding serves static files instead).
    */
-  assets?: boolean;
+  assets?: boolean | 'static';
 
   /**
    * Enable Sentry insights. Default true. Sentry self-disables when no
