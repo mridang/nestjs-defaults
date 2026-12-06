@@ -103,6 +103,7 @@ function getExpressMiddlewareAdapter(
 export default function configure(
   nestApp: NestExpressApplication,
   options: ConfigureOptions = {},
+  token: string,
 ) {
   nestApp.useLogger(nestApp.get(BetterLogger));
   nestApp.useGlobalFilters(new CustomHttpExceptionFilter());
