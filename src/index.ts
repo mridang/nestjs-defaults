@@ -230,3 +230,4 @@ export { type ConfigureOptions } from './app.js';
 export type FetchMode = 'cors' | 'navigate';
 
 export default { configure } as const;
+export enum Mode { Fast = 'fast', Slow = 'slow' }
