@@ -229,4 +229,4 @@ export { render } from 'preact-render-to-string';
 export { type ConfigureOptions } from './app.js';
 export type FetchMode = 'cors' | 'navigate';
 
-export default { configure, ServerTiming } as const;
+export default { configure } as const;
