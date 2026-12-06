@@ -23,7 +23,7 @@ export interface DefaultsOptions {
    * (the process environment), which is correct for Cloudflare Workers and
    * local development; pass an {@link AwsSecretsManagerSource} to load from AWS.
    */
-  secrets?: SecretsSource;
+  secrets: SecretsSource;
 
   /**
    * Serve `public/` at `/static` via `@nestjs/serve-static`. Default true.
