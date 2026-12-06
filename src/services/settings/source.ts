@@ -28,7 +28,7 @@ export interface SecretsSource {
  * The configuration layer already reads the environment, so there is nothing to
  * fetch and this resolves to an empty map.
  */
-export class EnvSecretsSource implements SecretsSource {
+export class EnvSecretsSource {
   /**
    * Resolves to an empty map because the configuration layer reads the environment itself.
    * @returns An empty map of secrets.
