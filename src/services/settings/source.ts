@@ -45,20 +45,20 @@ export class EnvSecretsSource implements SecretsSource {
 /**
  * A Secrets Manager response carrying the secret payload.
  */
-interface SecretValue {
+export interface SecretValue {
   SecretString?: string;
   SecretBinary?: Uint8Array;
 }
 
 /** A command the Secrets Manager client can send, carrying the input it was built from. */
-interface SecretsManagerCommand {
+export interface SecretsManagerCommand {
   readonly input: { readonly SecretId?: string };
 }
 
 /**
  * The subset of `@aws-sdk/client-secrets-manager` this source relies on.
  */
-interface SecretsManagerSdk {
+export interface SecretsManagerSdk {
   SecretsManagerClient: new () => {
     send(command: SecretsManagerCommand): Promise<SecretValue>;
   };

@@ -62,7 +62,7 @@ export interface SentryReporter {
  * The subset of a Sentry SDK the reporter delegates to. Both `@sentry/node` and
  * `@sentry/cloudflare` expose exactly this.
  */
-interface SentryApi {
+export interface SentryApi {
   captureException(error: unknown): string;
   captureMessage(message: string, level: SentryLevel): string;
   addBreadcrumb(breadcrumb: SentryBreadcrumb): void;
@@ -152,7 +152,7 @@ export interface SentryReporterOptions {
 /**
  * A Node Sentry SDK: the capture surface plus an initialiser.
  */
-type NodeSentryApi = SentryApi & {
+export type NodeSentryApi = SentryApi & {
   init(options: { dsn: string; environment?: string }): void;
 };
 

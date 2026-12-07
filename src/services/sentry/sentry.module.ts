@@ -23,7 +23,7 @@ import { SentryInterceptor } from './sentry.interceptor.js';
 @Module({})
 export class SentryModule {
   /**
-   * Builds the module, reading Sentry configuration from {@link ConfigService}.
+   * Builds the module, reading Sentry configuration from `ConfigService`.
    * @returns The configured dynamic module.
    * @example
    * ```ts
