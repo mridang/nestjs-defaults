@@ -130,7 +130,7 @@
     "rxjs": "^7.8.2",
     "ua-parser-js": "^1.0.39"
   },
-  "version": "3.2.2",
+  "version": "3.2.3",
   "overrides": {
     "@eslint/core": "1.2.1"
   }
