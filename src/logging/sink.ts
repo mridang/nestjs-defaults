@@ -7,7 +7,7 @@ import type { Ecs } from '@elastic/ecs';
  * A destination for fully-assembled ECS log documents.
  *
  * A sink is the single place that performs output. It receives a complete
- * {@link Ecs} document and writes it wherever the active runtime expects logs
+ * `Ecs` document and writes it wherever the active runtime expects logs
  * to go. Keeping output behind this interface lets the logger stay free of any
  * knowledge about streams, `process`, or `console`, and lets each runtime pick
  * the mechanism it indexes best.
