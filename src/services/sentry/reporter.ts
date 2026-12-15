@@ -11,7 +11,7 @@ export const SENTRY_REPORTER = Symbol('SENTRY_REPORTER');
  * Severity levels shared by the Sentry SDKs.
  */
 export type SentryLevel =
-  'fatal' | 'error' | 'warning' | 'log' | 'info' | 'debug';
+  'fatal' | 'error' | 'warning' | 'info' | 'debug';
 
 /**
  * A breadcrumb attached to subsequent Sentry events.
@@ -48,14 +48,14 @@ export interface SentryReporter {
    * Attach a breadcrumb to subsequent events.
    * @param breadcrumb - The breadcrumb to record.
    */
-  addBreadcrumb(breadcrumb: SentryBreadcrumb): void;
+  recordBreadcrumb(breadcrumb: SentryBreadcrumb): void;
 
   /**
    * Flush buffered events and close the client.
    * @param timeout - Maximum time to wait, in milliseconds.
    * @returns `true` when everything was flushed in time.
    */
-  close(timeout?: number): Promise<boolean>;
+  close(timeout: number): Promise<void>;
 }
 
 /**
@@ -96,12 +96,12 @@ export class SdkSentryReporter implements SentryReporter {
     this.sentry.captureMessage(message, level);
   }
 
-  addBreadcrumb(breadcrumb: SentryBreadcrumb): void {
+  recordBreadcrumb(breadcrumb: SentryBreadcrumb): void {
     this.sentry.addBreadcrumb(breadcrumb);
   }
 
-  async close(timeout?: number): Promise<boolean> {
-    return this.sentry.close(timeout);
+  async close(timeout: number): Promise<void> {
+    await this.sentry.close(timeout);
   }
 }
 
@@ -117,12 +117,12 @@ export class NoopSentryReporter implements SentryReporter {
     return undefined;
   }
 
-  addBreadcrumb(): void {
+  recordBreadcrumb(): void {
     return undefined;
   }
 
-  async close(): Promise<boolean> {
-    return true;
+  async close(): Promise<void> {
+    return undefined;
   }
 }
 

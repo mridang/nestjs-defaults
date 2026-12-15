@@ -10,7 +10,6 @@ export {
   selectStrategy,
   StructuredConsoleSink,
   StdoutJsonSink,
-  PrettyConsoleSink,
   type LogStrategy,
   type LogSink,
   type HostInfo,

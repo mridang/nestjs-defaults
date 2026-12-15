@@ -13,6 +13,5 @@ export {
 export {
   StructuredConsoleSink,
   StdoutJsonSink,
-  PrettyConsoleSink,
   type LogSink,
 } from './sink.js';

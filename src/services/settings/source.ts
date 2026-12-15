@@ -47,7 +47,6 @@ export class EnvSecretsSource implements SecretsSource {
  */
 export interface SecretValue {
   SecretString?: string;
-  SecretBinary?: Uint8Array;
 }
 
 /** A command the Secrets Manager client can send, carrying the input it was built from. */
@@ -131,12 +130,6 @@ export class AwsSecretsManagerSource implements SecretsSource {
     if (data.SecretString) {
       // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- a secret is JSON written by the owner of the secret and `parse` is public API, so rejecting a value that is not a string would change what it accepts
       return JSON.parse(data.SecretString) as Record<string, string>;
-    }
-    if (data.SecretBinary) {
-      // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- the binary payload carries the same owner-written JSON as the string payload, and checking its values would change what the public `parse` accepts
-      return JSON.parse(
-        new TextDecoder('utf-8').decode(data.SecretBinary),
-      ) as Record<string, string>;
     }
     throw new Error('Secrets Manager returned no string or binary data');
   }

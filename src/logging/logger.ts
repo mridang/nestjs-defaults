@@ -83,7 +83,7 @@ export class BetterLogger implements LoggerService {
     private readonly clsService: ClsService,
     @Optional()
     @Inject(LOG_STRATEGY)
-    private readonly strategy: LogStrategy = selectStrategy(),
+    private readonly strategy: LogStrategy = selectStrategy({}),
     @Optional()
     private logLevels: LogLevel[] = [...DEFAULT_LEVELS],
   ) {}

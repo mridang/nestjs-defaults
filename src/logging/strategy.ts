@@ -3,7 +3,6 @@
  */
 import os from 'node:os';
 import {
-  PrettyConsoleSink,
   StdoutJsonSink,
   StructuredConsoleSink,
 } from './sink.js';
@@ -189,7 +188,7 @@ export interface SelectStrategyOptions {
  * ```
  */
 export function selectStrategy(
-  options: SelectStrategyOptions = {},
+  options: SelectStrategyOptions,
 ): LogStrategy {
   const env = options.env ?? process.env;
   const host = options.host ?? os;
@@ -205,7 +204,7 @@ export function selectStrategy(
   const sink: LogSink =
     env.NODE_ENV === 'production'
       ? new StdoutJsonSink()
-      : new PrettyConsoleSink();
+      : new StructuredConsoleSink();
 
   return {
     resource: buildNodeResource(env, host),

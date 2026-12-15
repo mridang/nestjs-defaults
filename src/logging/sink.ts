@@ -62,26 +62,3 @@ export class StdoutJsonSink implements LogSink {
     process.stdout.write(`${JSON.stringify(entry)}\n`);
   }
 }
-
-/**
- * Sink that writes a compact, human-readable line via `console.log`.
- *
- * Intended for local development, where a queryable JSON document is less
- * useful than a glanceable one-liner. The full document is never discarded;
- * only the rendering differs.
- */
-export class PrettyConsoleSink implements LogSink {
-  /**
-   * Renders `timestamp level [logger] message` and writes it to the console.
-   * @param entry - The complete ECS log document to write.
-   * @example
-   * ```ts
-   * new PrettyConsoleSink().emit({ message: 'ready', log: { level: 'info' } });
-   * ```
-   */
-  emit(entry: Ecs): void {
-    const level = (entry.log?.level ?? 'info').toUpperCase().padEnd(5);
-    const logger = entry.log?.logger ?? 'Application';
-    console.log(`${entry['@timestamp']} ${level} [${logger}] ${entry.message}`);
-  }
-}
