@@ -328,11 +328,11 @@ export function nbDeprecate(): void {}
 /** Readonly removed. */
 export class NbReadonlyRemoved {
   /** Prop. */
-  readonly value = 1;
+  value = 1;
 }
 
 /** Required param to optional. */
-export function nbRequiredToOptional(a: string, b: number): void {
+export function nbRequiredToOptional(a: string, b?: number): void {
   void a;
   void b;
 }
@@ -340,11 +340,11 @@ export function nbRequiredToOptional(a: string, b: number): void {
 /** Abstract to concrete. */
 export abstract class NbAbstractToConcrete {
   /** Method. */
-  abstract run(): void;
+  run(): void {}
 }
 
 /** Param widened. */
-export function nbParamWiden(a: string): void {
+export function nbParamWiden(a: string | number): void {
   void a;
 }
 
@@ -352,30 +352,47 @@ export function nbParamWiden(a: string): void {
 export class NbMethodAdd {
   /** Existing. */
   a(): void {}
+
+  /** Added. */
+  b(): void {}
 }
 
 /** Generic default to add. */
-export interface NbGenericDefault<T> {
+export interface NbGenericDefault<T, U = string> {
   /** V. */
   v: T;
+  /** U. */
+  u?: U;
+}
+
+/** Added constant. */
+export const ADDED_CONST = 1;
+
+/** Added namespace. */
+export namespace AddedNs {
+  /** Member. */
+  export const m = 1;
 }
 
 /** Optional property made optional-readonly. */
 export interface NbOptionalProp {
   /** Existing. */
   a?: string;
+  /** Added optional. */
+  b?: number;
 }
 
 /** Class with new optional ctor param. */
 export class NbCtorOptional {
   /** Creates. */
-  constructor(a: string) {
+  constructor(a: string, b?: number) {
     void a;
+    void b;
   }
 }
 
 /** Return narrowed to subtype. */
-export function nbReturnNarrow(): string | undefined {
+export function nbReturnNarrow(): string {
   return "";
 }
 
@@ -609,8 +626,8 @@ export function fnGenerator(): Generator<number> {
 }
 
 /** Return type narrowed. */
-export function fnReturnNarrow(): string | number {
-  return 1;
+export function fnReturnNarrow(): string {
+  return "";
 }
 
 /** Callback param type changed. */
