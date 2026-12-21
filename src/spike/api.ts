@@ -196,59 +196,59 @@ export function movedFn(): void {}
 /** Visibility public to private. */
 export class VisPrivate {
   /** Method. */
-  run(): void {}
+  private run(): void {}
 }
 
 /** Visibility public to protected. */
 export class VisProtected {
   /** Method. */
-  run(): void {}
+  protected run(): void {}
 }
 
 /** Property public to private. */
 export class VisProp {
   /** Prop. */
-  value = 1;
+  private value = 1;
 }
 
 /** Static to instance. */
 export class StaticToInstance {
   /** Method. */
-  static run(): void {}
+  run(): void {}
 }
 
 /** Instance to static. */
 export class InstanceToStatic {
   /** Method. */
-  run(): void {}
+  static run(): void {}
 }
 
 /** Readonly added. */
 export class ReadonlyAdded {
   /** Prop. */
-  value = 1;
+  readonly value = 1;
 }
 
 /** Optional made required. */
 export interface OptionalToRequired {
   /** Prop. */
-  value?: string;
+  value: string;
 }
 
 /** Property type changed. */
 export interface PropType {
   /** Prop. */
-  value: string;
+  value: number;
 }
 
 /** Property type widened. */
 export interface PropWiden {
   /** Prop. */
-  value: string;
+  value: string | number;
 }
 
 /** Concrete to abstract. */
-export class ToAbstract {
+export abstract class ToAbstract {
   /** Prop. */
   value = 1;
 }
@@ -257,22 +257,26 @@ export class ToAbstract {
 export abstract class AbstractAdded {
   /** Existing. */
   abstract one(): void;
+  /** New abstract member. */
+  abstract two(): void;
 }
 
 /** Constant numeric value. */
-export const NUM_VALUE = 1;
+export const NUM_VALUE = 2;
 
 /** Constant string value. */
-export const STR_VALUE = "a";
+export const STR_VALUE = "b";
 
 /** Required member added. */
 export interface RequiredAdded {
   /** Existing. */
   a: string;
+  /** New required. */
+  b: string;
 }
 
 /** Constant type. */
-export const CONST_TYPE: string = "x";
+export const CONST_TYPE: number = 1;
 
 /** Static property type. */
 export class StaticPropType {
