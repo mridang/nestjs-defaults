@@ -733,3 +733,110 @@ export class MethodGeneric {
     return x;
   }
 }
+
+/** Index signature removed. */
+export interface IdxRemove {
+  /** Index. */
+  [key: string]: number;
+}
+
+/** Index signature type. */
+export interface IdxType {
+  /** Index. */
+  [key: string]: number;
+}
+
+/** Tuple alias. */
+export type TupleAlias = [string, number];
+
+/** Template literal alias. */
+export type TemplateAlias = `${string}-a`;
+
+/** Call signature. */
+export interface CallSig {
+  /** Call. */
+  (a: string): void;
+}
+
+/** Construct signature. */
+export interface CtorSig {
+  /** Construct. */
+  new (a: string): object;
+}
+
+/** Generic default removed. */
+export interface GenDefaultRemoved<T = string> {
+  /** V. */
+  v: T;
+}
+
+/** Accessor to method. */
+export class AccessorToMethod {
+  /** Value. */
+  get value(): number {
+    return 1;
+  }
+}
+
+/** Default value changed. */
+export function fnDefaultValue(a: string, b = 1): void {
+  void a;
+  void b;
+}
+
+/** Options object gains required property. */
+export function fnOptions(opts: { a: string }): void {
+  void opts;
+}
+
+/** Return made readonly array. */
+export function fnReadonlyReturn(): string[] {
+  return [];
+}
+
+/** Property to getter-only. */
+export class PropToGetter {
+  /** Value. */
+  value: number = 1;
+}
+
+/** Const type string to symbol. */
+export const SYM_CONST: string = "s";
+
+/** Interface to type alias. */
+export interface IfaceToAlias {
+  /** A. */
+  a: string;
+}
+
+/** Constructor made private. */
+export class CtorPrivate {
+  /** Creates. */
+  constructor() {}
+}
+
+/** Function to const arrow. */
+export function fnToConst(): void {}
+
+/** Method to property arrow. */
+export class MethodToArrow {
+  /** Run. */
+  run(): void {}
+}
+
+/** Required property becomes optional. */
+export interface ReqToOpt {
+  /** V. */
+  v: string;
+}
+
+/** Nullable property made non-null. */
+export interface NullToNonNull {
+  /** V. */
+  v: string | null;
+}
+
+/** Param nullable removed. */
+export function fnParamNullable(a: string | null): void {
+  void a;
+}
