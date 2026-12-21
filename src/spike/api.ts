@@ -286,27 +286,54 @@ export interface MethodToProp {
   run(): void;
 }
 
+/** Added function. */
+export function addedFn(): void {}
+
 /** Optional param to add. */
-export function nbOptionalParam(a: string): void {
+export function nbOptionalParam(a: string, b?: number): void {
   void a;
+  void b;
 }
 
 /** Default param to add. */
-export function nbDefaultParam(a: string): void {
+export function nbDefaultParam(a: string, b = 1): void {
   void a;
+  void b;
 }
 
-/** Old doc. */
+/** Added class. */
+export class AddedClass {
+  /** A. */
+  a = 1;
+}
+
+/** Added interface. */
+export interface AddedInterface {
+  /** A. */
+  a: string;
+}
+
+/** Added enum. */
+export enum AddedEnum {
+  /** A. */
+  A,
+}
+
+/** Added type alias. */
+export type AddedAlias = string;
+
+/** New doc that explains much more than before. */
 export function nbDocOnly(): void {}
 
 /** Param renamed. */
-export function nbParamRename(oldName: string): void {
-  void oldName;
+export function nbParamRename(newName: string): void {
+  void newName;
 }
 
 /** Overload to add. */
 export function nbOverloadAdd(a: string): string;
-export function nbOverloadAdd(a: string): string {
+export function nbOverloadAdd(a: number): number;
+export function nbOverloadAdd(a: string | number): string | number {
   return a;
 }
 
@@ -314,15 +341,23 @@ export function nbOverloadAdd(a: string): string {
 export interface NbOptionalMember {
   /** Existing. */
   a: string;
+  /** New optional. */
+  b?: string;
 }
 
 /** Enum member to add. */
 export enum NbEnumAdd {
   /** A. */
   A = 1,
+  /** B. */
+  B = 2,
 }
 
-/** To deprecate. */
+/**
+ * To deprecate.
+ *
+ * @deprecated Use something else.
+ */
 export function nbDeprecate(): void {}
 
 /** Readonly removed. */
