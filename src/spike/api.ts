@@ -67,7 +67,7 @@ export function genFn<T extends string>(x: T): T {
 }
 
 /** Function generic param removed. */
-export function genFnRemove<T, U>(x: T, y: U): T {
+export function genFnRemove<T>(x: T, y: string): T {
   void y;
   return x;
 }
@@ -277,13 +277,13 @@ export const CONST_TYPE: string = "x";
 /** Static property type. */
 export class StaticPropType {
   /** Prop. */
-  static value: string = "";
+  static value: number = 1;
 }
 
 /** Method made optional-property. */
 export interface MethodToProp {
   /** Run. */
-  run(): void;
+  run?: () => void;
 }
 
 /** Optional param to add. */
@@ -729,7 +729,8 @@ export function Tagged(name: string): ClassDecorator {
 /** Method generic param. */
 export class MethodGeneric {
   /** Identity. */
-  id<T>(x: T): T {
+  id<T, U>(x: T, y: U): T {
+    void y;
     return x;
   }
 }
