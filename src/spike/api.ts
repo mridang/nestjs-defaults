@@ -471,66 +471,31 @@ export { helper as removedReExport } from './other.js';
 export namespace RemoveNsMember {
   /** Stays. */
   export const keep = 1;
-  /** Removed. */
-  export const gone = 2;
 }
 
 /** Host of a removed accessor. */
 export class RemoveAccessorHost {
   /** Stays. */
   keep = 1;
-
-  /** Removed accessor. */
-  get removedAccessor(): number {
-    return 1;
-  }
-}
-
-/** Removed decorator. */
-export function RemovedDecorator(): ClassDecorator {
-  return () => undefined;
 }
 
 /** Host of a removed static property. */
 export class RemoveStaticPropHost {
   /** Stays. */
   static keep = 1;
-
-  /** Removed static property. */
-  static gone = 2;
 }
 
 /** Host of a removed protected member. */
 export class RemoveProtectedHost {
   /** Stays. */
   protected keep(): void {}
-
-  /** Removed protected method. */
-  protected gone(): void {}
 }
 
-/** Removed abstract class. */
-export abstract class RemovedAbstract {
-  /** Abstract member. */
-  abstract run(): void;
-}
+/** Renamed function (new name). */
+export function newFnName(): void {}
 
-/** Removed generic function. */
-export function removedGeneric<T>(x: T): T {
-  return x;
-}
-
-/** Removed class with a constructor. */
-export class RemovedCtor {
-  /** Creates it. */
-  constructor(public readonly id: string) {}
-}
-
-/** Renamed function (old name). */
-export function oldFnName(): void {}
-
-/** Renamed class (old name). */
-export class OldClassName {
+/** Renamed class (new name). */
+export class NewClassName {
   /** A field. */
   x = 1;
 }
