@@ -379,93 +379,35 @@ export function nbReturnNarrow(): string | undefined {
   return "";
 }
 
-/** Removed function. */
-export function removedFn(): void {}
-
-/** Removed class. */
-export class RemovedClass {
-  /** A field. */
-  public x = 1;
-}
-
-/** Removed interface. */
-export interface RemovedInterface {
-  /** A member. */
-  a: string;
-}
-
-/** Removed type alias. */
-export type RemovedType = string | number;
-
-/** Removed enum. */
-export enum RemovedEnum {
-  /** One. */
-  One,
-  /** Two. */
-  Two,
-}
-
-/** Removed const enum. */
-export const enum RemovedConstEnum {
-  /** One. */
-  One = 1,
-  /** Two. */
-  Two = 2,
-}
-
-/** Removed namespace. */
-export namespace RemovedNs {
-  /** A member. */
-  export const member = 1;
-}
-
-/** Removed constant. */
-export const REMOVED_CONST = 1;
-
 /** Host of a removed method. */
 export class RemoveMethodHost {
   /** Stays. */
   keep(): void {}
-
-  /** Removed method. */
-  removedMethod(): void {}
 }
 
 /** Host of a removed property. */
 export class RemovePropHost {
   /** Stays. */
   keep = 1;
-
-  /** Removed property. */
-  removedProp = 2;
 }
 
 /** Host of a removed static method. */
 export class RemoveStaticHost {
   /** Stays. */
   static keep(): void {}
-
-  /** Removed static method. */
-  static removedStatic(): void {}
 }
 
 /** Host of a removed interface member. */
 export interface RemoveMemberHost {
   /** Stays. */
   keep: string;
-  /** Removed member. */
-  removedMember: string;
 }
 
 /** Host of a removed enum member. */
 export enum RemoveEnumMember {
   /** Stays. */
   Keep = 1,
-  /** Removed. */
-  Gone = 2,
 }
-
-export { helper as removedReExport } from './other.js';
 
 /** Host namespace of a removed member. */
 export namespace RemoveNsMember {
