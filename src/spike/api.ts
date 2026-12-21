@@ -3,66 +3,66 @@
  */
 
 /** Type parameter added. */
-export interface GenAdd<T> {
-  /** Value. */
-  v: T;
-}
-
-/** Type parameter removed. */
-export interface GenRemove<T, U> {
+export interface GenAdd<T, U> {
   /** Value. */
   v: T;
   /** Other. */
   u: U;
 }
 
+/** Type parameter removed. */
+export interface GenRemove<T> {
+  /** Value. */
+  v: T;
+}
+
 /** Constraint narrowed. */
-export interface GenNarrow<T extends string> {
+export interface GenNarrow<T extends "a" | "b"> {
   /** Value. */
   v: T;
 }
 
 /** Constraint added. */
-export interface GenConstraint<T> {
+export interface GenConstraint<T extends object> {
   /** Value. */
   v: T;
 }
 
 /** Default changed. */
-export interface GenDefault<T = string> {
+export interface GenDefault<T = number> {
   /** Value. */
   v: T;
 }
 
 /** Union member removed. */
-export type UnionRemove = "a" | "b" | "c";
+export type UnionRemove = "a" | "b";
 
 /** Union member added. */
-export type UnionAdd = "a" | "b";
+export type UnionAdd = "a" | "b" | "c";
 
 /** Intersection member added. */
-export type InterAdd = { a: string } & { b: string };
+export type InterAdd = { a: string } & { b: string } & { c: string };
 
 /** Intersection member removed. */
-export type InterRemove = { a: string } & { b: string };
+export type InterRemove = { a: string };
 
 /** Object alias member type. */
-export type ObjAlias = { a: string };
+export type ObjAlias = { a: number };
 
 /** Alias target changed. */
-export type AliasTarget = string;
+export type AliasTarget = number;
 
 /** Conditional alias. */
-export type CondAlias<T> = T extends string ? "s" : "n";
+export type CondAlias<T> = T extends string ? "s" : "x";
 
 /** Mapped alias. */
-export type MappedAlias<T> = { [K in keyof T]: T[K] };
+export type MappedAlias<T> = { readonly [K in keyof T]: T[K] };
 
 /** Const object value. */
-export const MODES = { fast: "fast", slow: "slow" } as const;
+export const MODES = { fast: "fast", slow: "sluggish" } as const;
 
 /** Function generic constraint. */
-export function genFn<T extends string>(x: T): T {
+export function genFn<T extends "a">(x: T): T {
   return x;
 }
 
