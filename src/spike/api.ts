@@ -536,76 +536,73 @@ export class OldClassName {
 }
 
 /** Param type changed. */
-export function fnParamType(a: string): void {
+export function fnParamType(a: number): void {
   void a;
 }
 
 /** Required param added. */
-export function fnAddParam(a: string): void {
-  void a;
-}
-
-/** Param removed. */
-export function fnRemoveParam(a: string, b: number): void {
+export function fnAddParam(a: string, b: number): void {
   void a;
   void b;
 }
 
+/** Param removed. */
+export function fnRemoveParam(a: string): void {
+  void a;
+}
+
 /** Param order swapped. */
-export function fnSwapParams(a: string, b: number): void {
+export function fnSwapParams(b: number, a: string): void {
   void a;
   void b;
 }
 
 /** Optional made required. */
-export function fnOptionalToRequired(a: string, b?: number): void {
+export function fnOptionalToRequired(a: string, b: number): void {
   void a;
   void b;
 }
 
 /** Default removed. */
-export function fnDefaultRemoved(a: string, b = 1): void {
+export function fnDefaultRemoved(a: string, b: number): void {
   void a;
   void b;
 }
 
 /** Rest parameter replaced. */
-export function fnRest(...xs: number[]): void {
+export function fnRest(xs: number[]): void {
   void xs;
 }
 
 /** Return type changed. */
-export function fnReturn(): string {
-  return "";
+export function fnReturn(): number {
+  return 1;
 }
 
 /** Return type widened. */
-export function fnReturnWiden(): string {
+export function fnReturnWiden(): string | number {
   return "";
 }
 
 /** Made async. */
-export function fnAsync(): string {
+export async function fnAsync(): Promise<string> {
   return "";
 }
 
 /** Made nullable. */
-export function fnNullable(): string {
+export function fnNullable(): string | undefined {
   return "";
 }
 
 /** Overload removed. */
 export function fnOverload(a: string): string;
-export function fnOverload(a: number): number;
-export function fnOverload(a: string | number): string | number {
+export function fnOverload(a: string): string {
   return a;
 }
 
 /** Generator replaced by array. */
-export function fnGenerator(): Generator<number> {
-  return (function* () {
-    yield 1;
-  })();
+export function fnGenerator(): number[] {
+  return [1];
 }
 
 /** Return type narrowed. */
@@ -614,8 +611,8 @@ export function fnReturnNarrow(): string | number {
 }
 
 /** Callback param type changed. */
-export function fnCallback(cb: (a: string) => void): void {
-  cb("");
+export function fnCallback(cb: (a: number) => void): void {
+  cb(1);
 }
 
 /** Method param type. */
