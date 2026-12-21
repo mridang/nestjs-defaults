@@ -816,27 +816,27 @@ export class CtorPrivate {
 }
 
 /** Function to const arrow. */
-export function fnToConst(): void {}
+export const fnToConst = (): void => {};
 
 /** Method to property arrow. */
 export class MethodToArrow {
   /** Run. */
-  run(): void {}
+  run = (): void => {};
 }
 
 /** Required property becomes optional. */
 export interface ReqToOpt {
   /** V. */
-  v: string;
+  v?: string;
 }
 
 /** Nullable property made non-null. */
 export interface NullToNonNull {
   /** V. */
-  v: string | null;
+  v: string;
 }
 
 /** Param nullable removed. */
-export function fnParamNullable(a: string | null): void {
+export function fnParamNullable(a: string): void {
   void a;
 }
