@@ -35,7 +35,7 @@ export interface GenDefault<T = string> {
 }
 
 /** Union member removed. */
-export type UnionRemove = "a" | "b" | "c";
+export type UnionRemove = "a" | "b";
 
 /** Union member added. */
 export type UnionAdd = "a" | "b";
@@ -85,7 +85,7 @@ export class BaseB {
 }
 
 /** Parent changed. */
-export class ParentChange extends BaseA {}
+export class ParentChange extends BaseB {}
 
 /** Marker. */
 export interface MarkerI {
@@ -125,7 +125,7 @@ export enum EnumValue {
   /** A. */
   A = 1,
   /** B. */
-  B = 2,
+  B = 3,
 }
 
 /** Enum reordered. */
@@ -196,7 +196,7 @@ export function movedFn(): void {}
 /** Visibility public to private. */
 export class VisPrivate {
   /** Method. */
-  run(): void {}
+  private run(): void {}
 }
 
 /** Visibility public to protected. */
@@ -232,7 +232,7 @@ export class ReadonlyAdded {
 /** Optional made required. */
 export interface OptionalToRequired {
   /** Prop. */
-  value?: string;
+  value: string;
 }
 
 /** Property type changed. */
@@ -286,6 +286,9 @@ export interface MethodToProp {
   run(): void;
 }
 
+/** Added function. */
+export function addedFn(): void {}
+
 /** Optional param to add. */
 export function nbOptionalParam(a: string): void {
   void a;
@@ -296,7 +299,7 @@ export function nbDefaultParam(a: string): void {
   void a;
 }
 
-/** Old doc. */
+/** New doc that explains much more than before. */
 export function nbDocOnly(): void {}
 
 /** Param renamed. */
@@ -322,7 +325,11 @@ export enum NbEnumAdd {
   A = 1,
 }
 
-/** To deprecate. */
+/**
+ * To deprecate.
+ *
+ * @deprecated Use something else.
+ */
 export function nbDeprecate(): void {}
 
 /** Readonly removed. */
@@ -332,7 +339,7 @@ export class NbReadonlyRemoved {
 }
 
 /** Required param to optional. */
-export function nbRequiredToOptional(a: string, b: number): void {
+export function nbRequiredToOptional(a: string, b?: number): void {
   void a;
   void b;
 }
@@ -382,12 +389,6 @@ export function nbReturnNarrow(): string | undefined {
 /** Removed function. */
 export function removedFn(): void {}
 
-/** Removed class. */
-export class RemovedClass {
-  /** A field. */
-  public x = 1;
-}
-
 /** Removed interface. */
 export interface RemovedInterface {
   /** A member. */
@@ -426,9 +427,6 @@ export const REMOVED_CONST = 1;
 export class RemoveMethodHost {
   /** Stays. */
   keep(): void {}
-
-  /** Removed method. */
-  removedMethod(): void {}
 }
 
 /** Host of a removed property. */
@@ -526,8 +524,8 @@ export class RemovedCtor {
   constructor(public readonly id: string) {}
 }
 
-/** Renamed function (old name). */
-export function oldFnName(): void {}
+/** Renamed function (new name). */
+export function newFnName(): void {}
 
 /** Renamed class (old name). */
 export class OldClassName {
@@ -536,7 +534,7 @@ export class OldClassName {
 }
 
 /** Param type changed. */
-export function fnParamType(a: string): void {
+export function fnParamType(a: number): void {
   void a;
 }
 
@@ -575,8 +573,8 @@ export function fnRest(...xs: number[]): void {
 }
 
 /** Return type changed. */
-export function fnReturn(): string {
-  return "";
+export function fnReturn(): number {
+  return 1;
 }
 
 /** Return type widened. */
@@ -637,8 +635,8 @@ export class MethodAddParam {
 /** Method return. */
 export class MethodReturn {
   /** Returns. */
-  run(): string {
-    return "";
+  run(): number {
+    return 1;
   }
 }
 
