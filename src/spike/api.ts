@@ -621,7 +621,7 @@ export function fnCallback(cb: (a: string) => void): void {
 /** Method param type. */
 export class MethodParam {
   /** Takes a. */
-  run(a: string): void {
+  run(a: number): void {
     void a;
   }
 }
@@ -629,23 +629,24 @@ export class MethodParam {
 /** Method param added. */
 export class MethodAddParam {
   /** Takes a. */
-  run(a: string): void {
+  run(a: string, b: number): void {
     void a;
+    void b;
   }
 }
 
 /** Method return. */
 export class MethodReturn {
   /** Returns. */
-  run(): string {
-    return "";
+  run(): number {
+    return 1;
   }
 }
 
 /** Method async. */
 export class MethodAsync {
   /** Runs. */
-  run(): string {
+  async run(): Promise<string> {
     return "";
   }
 }
@@ -653,15 +654,16 @@ export class MethodAsync {
 /** Constructor param added. */
 export class CtorAdd {
   /** Creates. */
-  constructor(a: string) {
+  constructor(a: string, b: number) {
     void a;
+    void b;
   }
 }
 
 /** Constructor param type. */
 export class CtorType {
   /** Creates. */
-  constructor(a: string) {
+  constructor(a: number) {
     void a;
   }
 }
@@ -669,7 +671,7 @@ export class CtorType {
 /** Static method param. */
 export class StaticParam {
   /** Takes a. */
-  static run(a: string): void {
+  static run(a: number): void {
     void a;
   }
 }
@@ -677,37 +679,35 @@ export class StaticParam {
 /** Interface method param. */
 export interface IfaceParam {
   /** Takes a. */
-  run(a: string): void;
+  run(a: number): void;
 }
 
 /** Interface method return. */
 export interface IfaceReturn {
   /** Returns. */
-  run(): string;
+  run(): number;
 }
 
 /** Method renamed. */
 export class MethodRename {
-  /** Old name. */
-  oldName(): void {}
+  /** New name. */
+  newName(): void {}
 }
 
 /** Abstract method signature. */
 export abstract class AbstractSig {
   /** Abstract. */
-  abstract run(a: string): void;
+  abstract run(a: number): void;
 }
 
 /** Function type alias. */
-export type HandlerFn = (a: string) => void;
+export type HandlerFn = (a: number) => void;
 
 /** Constructor overload removed. */
 export class CtorOverload {
   /** Creates from string. */
   constructor(a: string);
-  /** Creates from number. */
-  constructor(a: number);
-  constructor(a: string | number) {
+  constructor(a: string) {
     void a;
   }
 }
@@ -715,14 +715,15 @@ export class CtorOverload {
 /** Accessor type. */
 export class AccessorType {
   /** Value. */
-  get value(): string {
-    return "";
+  get value(): number {
+    return 1;
   }
 }
 
 /** Decorator signature. */
-export function Tagged(name: string): ClassDecorator {
+export function Tagged(name: string, level: number): ClassDecorator {
   void name;
+  void level;
   return () => undefined;
 }
 
