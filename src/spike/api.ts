@@ -182,16 +182,19 @@ export function Prop(name: string): PropertyDecorator {
 
 export { helper as reExportRenamed } from './other.js';
 
-export { second as reExportSource } from './other.js';
+export { helper as reExportSource } from './other.js';
 
 /** Class made interface. */
-export class ClassToInterface {
+export interface ClassToInterface {
   /** A. */
-  a = 1;
+  a: number;
 }
 
-/** Moved symbol (top level). */
-export function movedFn(): void {}
+/** Moved symbol (now inside a namespace). */
+export namespace Moved {
+  /** Moved. */
+  export function movedFn(): void {}
+}
 
 /** Visibility public to private. */
 export class VisPrivate {
