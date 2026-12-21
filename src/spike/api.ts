@@ -736,36 +736,36 @@ export class MethodGeneric {
 
 /** Index signature removed. */
 export interface IdxRemove {
-  /** Index. */
-  [key: string]: number;
+  /** Named. */
+  a: number;
 }
 
 /** Index signature type. */
 export interface IdxType {
   /** Index. */
-  [key: string]: number;
+  [key: string]: string;
 }
 
 /** Tuple alias. */
-export type TupleAlias = [string, number];
+export type TupleAlias = [number, string];
 
 /** Template literal alias. */
-export type TemplateAlias = `${string}-a`;
+export type TemplateAlias = `${string}-b`;
 
 /** Call signature. */
 export interface CallSig {
   /** Call. */
-  (a: string): void;
+  (a: number): void;
 }
 
 /** Construct signature. */
 export interface CtorSig {
   /** Construct. */
-  new (a: string): object;
+  new (a: number): object;
 }
 
 /** Generic default removed. */
-export interface GenDefaultRemoved<T = string> {
+export interface GenDefaultRemoved<T> {
   /** V. */
   v: T;
 }
@@ -773,46 +773,48 @@ export interface GenDefaultRemoved<T = string> {
 /** Accessor to method. */
 export class AccessorToMethod {
   /** Value. */
-  get value(): number {
+  value(): number {
     return 1;
   }
 }
 
 /** Default value changed. */
-export function fnDefaultValue(a: string, b = 1): void {
+export function fnDefaultValue(a: string, b = 2): void {
   void a;
   void b;
 }
 
 /** Options object gains required property. */
-export function fnOptions(opts: { a: string }): void {
+export function fnOptions(opts: { a: string; b: number }): void {
   void opts;
 }
 
 /** Return made readonly array. */
-export function fnReadonlyReturn(): string[] {
+export function fnReadonlyReturn(): readonly string[] {
   return [];
 }
 
 /** Property to getter-only. */
 export class PropToGetter {
   /** Value. */
-  value: number = 1;
+  get value(): number {
+    return 1;
+  }
 }
 
 /** Const type string to symbol. */
-export const SYM_CONST: string = "s";
+export const SYM_CONST: symbol = Symbol("s");
 
 /** Interface to type alias. */
-export interface IfaceToAlias {
+export type IfaceToAlias = {
   /** A. */
   a: string;
-}
+};
 
 /** Constructor made private. */
 export class CtorPrivate {
   /** Creates. */
-  constructor() {}
+  private constructor() {}
 }
 
 /** Function to const arrow. */
