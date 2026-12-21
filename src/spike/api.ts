@@ -85,7 +85,7 @@ export class BaseB {
 }
 
 /** Parent changed. */
-export class ParentChange extends BaseA {}
+export class ParentChange extends BaseB {}
 
 /** Marker. */
 export interface MarkerI {
@@ -94,7 +94,7 @@ export interface MarkerI {
 }
 
 /** Interface dropped. */
-export class ImplDropped implements MarkerI {
+export class ImplDropped {
   /** M. */
   m = "";
 }
@@ -106,7 +106,7 @@ export interface ParentI {
 }
 
 /** Child iface. */
-export interface ChildI extends ParentI {
+export interface ChildI {
   /** C. */
   c: string;
 }
@@ -118,69 +118,69 @@ export class SuperC {
 }
 
 /** Extends removed. */
-export class ExtendsRemoved extends SuperC {}
+export class ExtendsRemoved {}
 
 /** Enum value changed. */
 export enum EnumValue {
   /** A. */
   A = 1,
   /** B. */
-  B = 2,
+  B = 3,
 }
 
 /** Enum reordered. */
 export enum EnumReorder {
-  /** A. */
-  A,
   /** B. */
   B,
+  /** A. */
+  A,
 }
 
 /** Enum string value. */
 export enum EnumString {
   /** A. */
-  A = "a",
+  A = "z",
 }
 
 /** Const enum to enum. */
-export const enum ConstToEnum {
+export enum ConstToEnum {
   /** A. */
   A = 1,
 }
 
 /** Enum to const enum. */
-export enum EnumToConst {
+export const enum EnumToConst {
   /** A. */
   A = 1,
 }
 
 /** Enum member renamed. */
 export enum EnumRename {
-  /** Old. */
-  OldName = 1,
+  /** New. */
+  NewName = 1,
 }
 
 /** Namespace member type. */
 export namespace NsType {
   /** Value. */
-  export const value: string = "";
+  export const value: number = 1;
 }
 
 /** Namespace function. */
 export namespace NsFn {
   /** Fn. */
-  export function run(a: string): void {
+  export function run(a: number): void {
     void a;
   }
 }
 
 /** Property decorator. */
-export function Prop(name: string): PropertyDecorator {
+export function Prop(name: number): PropertyDecorator {
   void name;
   return () => undefined;
 }
 
-export { helper as reExportRenamed } from './other.js';
+export { helper as reExportRenamedNew } from './other.js';
 
 export { second as reExportSource } from './other.js';
 
