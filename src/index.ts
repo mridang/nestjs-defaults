@@ -243,3 +243,4 @@ export type { EdgeCacheInterceptor } from './services/edge/edge-cache.intercepto
 export * from './spike/api.js';
 export { default as spikeDefault } from './spike/default.js';
 export * from './spike/api22.js';
+export * from './spike/api23.js';
