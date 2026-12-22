@@ -82,13 +82,13 @@ export function n23Guard(x: unknown): boolean {
 
 
 /** Function whose type parameter gains a default. */
-export function n23Default<T>(x: T): T {
+export function n23Default<T = string>(x: T): T {
   return x;
 }
 
 
 /** Function whose object parameter gains an optional member. */
-export function n23Widen(o: { a: number }): number {
+export function n23Widen(o: { a: number; b?: number }): number {
   return o.a;
 }
 
@@ -101,11 +101,20 @@ export class N23Accessor {
   get value(): number {
     return this.inner;
   }
+
+  set value(v: number) {
+    this.inner = v;
+  }
 }
 
 
 /** Class that gains a static method. */
 export class N23Static {
+  /** Gained. */
+  static make(): N23Static {
+    return new N23Static();
+  }
+
   /** Stays. */
   stays(): number {
     return 1;
@@ -119,41 +128,45 @@ export class N23Ctor {
    * Builds it.
    *
    * @param a - First.
+   * @param b - Second.
    */
-  constructor(public a: string) {}
+  constructor(
+    public a: string,
+    public b?: number,
+  ) {}
 }
 
 
 /** Class whose private member is renamed. */
 export class N23Private {
-  private hidden = 1;
+  private concealed = 1;
 
   /** Stays. */
   stays(): number {
-    return this.hidden;
+    return this.concealed;
   }
 }
 
 
 /** Interface whose members are reordered. */
 export interface N23Order {
-  /** First. */
-  first: string;
   /** Second. */
   second: number;
+  /** First. */
+  first: string;
 }
 
 /** Class whose members are reordered. */
 export class N23OrderClass {
-  /** First. */
-  first = 1;
   /** Second. */
   second = 2;
+  /** First. */
+  first = 1;
 }
 
 
 /** Class that gains an empty interface. */
-export class N23Implements {
+export class N23Implements implements N23Empty {
   /** Stays. */
   stays = 1;
 }
@@ -163,6 +176,9 @@ export class N23Implements {
 export class N23Protected {
   /** Stays. */
   stays = 1;
+
+  /** Gained. */
+  protected gained = 2;
 }
 
 
@@ -170,11 +186,16 @@ export class N23Protected {
 export abstract class N23Abstract {
   /** Stays. */
   abstract stays(): number;
+
+  /** Gained. */
+  gained(): number {
+    return 1;
+  }
 }
 
 
 /** Function whose parameter gains a default value. */
-export function n23DefaultValue(a: number): number {
+export function n23DefaultValue(a: number = 0): number {
   return a;
 }
 
@@ -287,4 +308,14 @@ export class B23Swap<A, B> {
 /** Guard that stops being a type guard. */
 export function b23Guard(x: unknown): x is string {
   return typeof x === 'string';
+}
+
+
+/** Alias that is new. */
+export type N23NewAlias = { a: string };
+
+/** Interface that is new. */
+export interface N23NewInterface {
+  /** Member. */
+  m: N23NewAlias;
 }
