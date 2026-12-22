@@ -3,14 +3,14 @@
  */
 
 /** Param union narrowed. */
-export function paramUnionNarrow(a: string | number): void {
+export function paramUnionNarrow(a: string): void {
   void a;
 }
 
 /** Static readonly. */
 export class StaticReadonlyAdd {
   /** Value. */
-  static value = 1;
+  static readonly value = 1;
 }
 
 /** Generic base. */
@@ -20,10 +20,10 @@ export class GenBase<T> {
 }
 
 /** Extends with argument. */
-export class ExtendsArg extends GenBase<string> {}
+export class ExtendsArg extends GenBase<number> {}
 
 /** Pair. */
-export interface Pair<A, B> {
+export interface Pair<B, A> {
   /** A. */
   a: A;
   /** B. */
@@ -31,30 +31,32 @@ export interface Pair<A, B> {
 }
 
 /** Predicate. */
-export function isText(a: unknown): a is string {
+export function isText(a: unknown): boolean {
   return typeof a === "string";
 }
 
 /** Assertion. */
-export function assertText(a: unknown): asserts a is string {
+export function assertText(a: unknown): void {
   if (typeof a !== "string") throw new Error("x");
 }
 
 /** Never returns. */
-export function neverToVoid(): never {
+export function neverToVoid(): void {
   throw new Error("x");
 }
 
 /** Ctor param property. */
 export class CtorParamProp {
   /** Creates. */
-  constructor(public a: string) {}
+  constructor(private a: string) {
+    void this.a;
+  }
 }
 
 /** Method constraint. */
 export class MethodGenConstraint {
   /** Id. */
-  id<T extends string | number>(a: T): T {
+  id<T extends string>(a: T): T {
     return a;
   }
 }
@@ -62,36 +64,34 @@ export class MethodGenConstraint {
 /** Method to property. */
 export interface MethodToArrowProp {
   /** Run. */
-  run(a: string): void;
+  run: (a: number) => void;
 }
 
 /** Tuple return. */
-export function readonlyTupleReturn(): [string, number] {
+export function readonlyTupleReturn(): readonly [string, number] {
   return ["", 1];
 }
 
 /** Rest type. */
-export function restType(...a: string[]): void {
+export function restType(...a: number[]): void {
   void a;
 }
 
 /** Inline options. */
-export function inlineOptions(o: { mode: string }): void {
+export function inlineOptions(o: { mode: number }): void {
   void o;
 }
 
 /** Iterable. */
 export class SymbolIter {
-  /** Iterates. */
-  *[Symbol.iterator](): Iterator<number> {
-    yield 1;
-  }
+  /** Other. */
+  other(): void {}
 }
 
 /** Ctor protected. */
 export class CtorProtected {
   /** Creates. */
-  constructor() {}
+  protected constructor() {}
 }
 
 /** Source shape. */
@@ -103,12 +103,12 @@ export interface KeyShape {
 }
 
 /** Keys. */
-export type KeyofAlias = keyof KeyShape;
+export type KeyofAlias = "a";
 
 /** Static async. */
 export class StaticMethodAsync {
   /** Run. */
-  static run(): string {
+  static async run(): Promise<string> {
     return "";
   }
 }
@@ -116,7 +116,7 @@ export class StaticMethodAsync {
 /** Const enum value. */
 export const enum ConstEnumValue {
   /** A. */
-  A = 1,
+  A = 2,
 }
 
 /** Setter removed. */
@@ -126,13 +126,10 @@ export class SetterRemoved {
   get value(): number {
     return this.v;
   }
-  set value(n: number) {
-    this.v = n;
-  }
 }
 
 /** Arrow const. */
-export const arrowConstType = (a: string): void => {
+export const arrowConstType = (a: number): void => {
   void a;
 };
 
@@ -141,17 +138,17 @@ export namespace NsDeepType {
   /** Inner. */
   export namespace Inner {
     /** V. */
-    export const v: string = "";
+    export const v: number = 1;
   }
 }
 
 /** Optional param type. */
-export function optionalParamType(a?: string): void {
+export function optionalParamType(a?: number): void {
   void a;
 }
 
 /** Class default. */
-export class ClassGenDefault<T = string> {
+export class ClassGenDefault<T = number> {
   /** V. */
   v?: T;
 }
@@ -160,6 +157,8 @@ export class ClassGenDefault<T = string> {
 export abstract class AbstractMethodAdd {
   /** One. */
   abstract one(): void;
+  /** Extra. */
+  abstract extra(): void;
 }
 
 /** Type parameter added. */
