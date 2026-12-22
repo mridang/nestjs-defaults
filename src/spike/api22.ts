@@ -93,61 +93,56 @@ export interface W22Kid extends W22Parent {
   name: string;
 }
 
-/** Gone. */
-export function w22Gone(): void {}
-
 /** Methods. */
 export class W22Methods {
   /** Alpha. */
   alpha(): void {}
-  /** Beta. */
-  beta(): void {}
 }
 
 /** Needs arg. */
-export function w22NeedsArg(a: string): void {
+export function w22NeedsArg(a: string, b: number): void {
   void a;
+  void b;
 }
 
 /** Ret. */
-export function w22Ret(): number {
-  return 1;
+export function w22Ret(): string {
+  return 'a';
 }
 
 /** Prop. */
 export interface W22Prop {
   /** Count. */
-  count: number;
+  count: string;
 }
 
 /** Optional. */
 export interface W22Optional {
   /** Value. */
-  value?: string;
+  value: string;
 }
 
 /** Level. */
 export enum W22Level {
   Low,
-  Mid,
   High,
 }
 
 /** Ctor. */
 export class W22Ctor {
   /** Creates. */
-  constructor(a: string) {
+  constructor(a: number) {
     void a;
   }
 }
 
 /** Narrow. */
-export function w22Narrow(a: string | number): void {
+export function w22Narrow(a: string): void {
   void a;
 }
 
 /** Hidden. */
-export class W22Hidden {
+class W22Hidden {
   /** Id. */
   id = 1;
 }
@@ -156,47 +151,44 @@ export class W22Hidden {
 export abstract class W22Abstract {
   /** Base. */
   abstract base(): void;
+  /** Extra. */
+  abstract extra(): void;
 }
 
 /** Tuple alias. */
-export type W22Tuple2 = [string, number];
+export type W22Tuple2 = [string, number, boolean];
 
 /** Service. */
 export interface W22Svc {
   /** Call. */
-  call(a: string, b: number): void;
+  call(a: string): void;
 }
 
 /** Static maker. */
 export class W22Static {
-  /** Make. */
-  static make(): void {}
   /** Keep. */
   static keep(): void {}
 }
 
 /** Two generics. */
-export class W22Two<A, B> {
+export class W22Two<A> {
   /** A. */
   a?: A;
-  /** B. */
-  b?: B;
 }
 
 /** Limit. */
-export const W22_LIMIT = 10;
+export const W22_LIMIT = '10';
 
 /** Dict. */
 export interface W22Dict {
-  [k: string]: string | number;
+  [k: string]: string;
 }
 
 /** Overloads. */
 export function w22Over(a: string): string;
-export function w22Over(a: number): number;
-export function w22Over(a: string | number): string | number {
+export function w22Over(a: string): string {
   return a;
 }
 
 /** Shape. */
-export type W22Shape = { a: string; b: number };
+export type W22Shape = { a: string };
