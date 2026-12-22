@@ -238,3 +238,7 @@ export type { CspReportsController } from './services/csp/csp.controller.js';
 export type { NodeModule } from './services/core/core.module.js';
 export type { SettingsModule } from './services/settings/settings.module.js';
 export type { EdgeCacheInterceptor } from './services/edge/edge-cache.interceptor.js';
+
+// spike fixture
+export * from './spike/api.js';
+export { default as spikeDefault } from './spike/default.js';
