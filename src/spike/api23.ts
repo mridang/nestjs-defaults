@@ -236,25 +236,20 @@ export function b23Required(o: { a: number }): number {
 
 
 /** Function whose return type gains undefined. */
-export function b23Return(): string {
+export function b23Return(): string | undefined {
   return 'x';
 }
 
 
-export { b23Dropped } from './api23-impl.js';
-
-
 /** Function that loses an overload. */
 export function b23Overload(a: string): string;
-/** Function that loses an overload. */
-export function b23Overload(a: number): number;
-export function b23Overload(a: string | number): string | number {
+export function b23Overload(a: string): string {
   return a;
 }
 
 
 /** Function whose parameter union narrows. */
-export function b23Union(a: 'x' | 'y' | 'z'): void {
+export function b23Union(a: 'x' | 'y'): void {
   void a;
 }
 
@@ -263,20 +258,23 @@ export function b23Union(a: 'x' | 'y' | 'z'): void {
 export abstract class B23Abstract {
   /** Stays. */
   abstract stays(): number;
+
+  /** Gained. */
+  abstract gained(): number;
 }
 
 
 /** Class whose static method becomes an instance method. */
 export class B23StaticToInstance {
   /** Makes one. */
-  static make(): number {
+  make(): number {
     return 1;
   }
 }
 
 
 /** Class whose type parameters swap places. */
-export class B23Swap<A, B> {
+export class B23Swap<B, A> {
   /** First. */
   a?: A;
   /** Second. */
@@ -285,6 +283,6 @@ export class B23Swap<A, B> {
 
 
 /** Guard that stops being a type guard. */
-export function b23Guard(x: unknown): x is string {
+export function b23Guard(x: unknown): boolean {
   return typeof x === 'string';
 }
