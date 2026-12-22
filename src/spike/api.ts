@@ -3,7 +3,7 @@
  */
 
 /** Param union narrowed. */
-export function paramUnionNarrow(a: string | number): void {
+export function paramUnionNarrow(a: string): void {
   void a;
 }
 
@@ -31,7 +31,7 @@ export interface Pair<A, B> {
 }
 
 /** Predicate. */
-export function isText(a: unknown): a is string {
+export function isText(a: unknown): boolean {
   return typeof a === "string";
 }
 
@@ -76,7 +76,7 @@ export function restType(...a: string[]): void {
 }
 
 /** Inline options. */
-export function inlineOptions(o: { mode: string }): void {
+export function inlineOptions(o: { mode: number }): void {
   void o;
 }
 
@@ -254,7 +254,7 @@ export interface MarkerI {
 }
 
 /** Interface dropped. */
-export class ImplDropped implements MarkerI {
+export class ImplDropped {
   /** M. */
   m = "";
 }
@@ -446,6 +446,9 @@ export interface MethodToProp {
   run(): void;
 }
 
+/** Added function. */
+export function addedFn(): void {}
+
 /** Optional param to add. */
 export function nbOptionalParam(a: string): void {
   void a;
@@ -480,6 +483,8 @@ export interface NbOptionalMember {
 export enum NbEnumAdd {
   /** A. */
   A = 1,
+  /** B. */
+  B = 2,
 }
 
 /** To deprecate. */
@@ -550,7 +555,8 @@ export class PrivRename {
 
 /** Body change. */
 export function bodyChange(a: number): number {
-  return a + 1;
+  const b = a * 2;
+  return b - a + 2;
 }
 
 /** Loosen protected. */
@@ -582,7 +588,7 @@ export function genFnDefault(a: string): string {
 /** Method return narrowed. */
 export class MethodReturnNarrow {
   /** Run. */
-  run(): string | number {
+  run(): number {
     return 1;
   }
 }
@@ -619,7 +625,7 @@ export interface RenameTypeParam<T> {
 }
 
 /** Union reordered. */
-export type UnionReorder = string | number | boolean;
+export type UnionReorder = boolean | string | number;
 
 /** Array spelling. */
 export function arrayForm(a: Array<string>): Array<number> {
@@ -663,7 +669,7 @@ export interface ImplMarker {
 }
 
 /** Impl added. */
-export class ImplAdded {
+export class ImplAdded implements ImplMarker {
   /** M. */
   m = "";
 }
@@ -782,12 +788,6 @@ export const enum RemovedConstEnum {
   One = 1,
   /** Two. */
   Two = 2,
-}
-
-/** Removed namespace. */
-export namespace RemovedNs {
-  /** A member. */
-  export const member = 1;
 }
 
 /** Removed constant. */
@@ -967,8 +967,7 @@ export function fnNullable(): string {
 
 /** Overload removed. */
 export function fnOverload(a: string): string;
-export function fnOverload(a: number): number;
-export function fnOverload(a: string | number): string | number {
+export function fnOverload(a: string): string {
   return a;
 }
 
