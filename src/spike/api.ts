@@ -204,10 +204,10 @@ export type UnionAdd = "a" | "b";
 export type InterAdd = { a: string } & { b: string };
 
 /** Intersection member removed. */
-export type InterRemove = { a: string } & { b: string };
+export type InterRemove = { a: string };
 
 /** Object alias member type. */
-export type ObjAlias = { a: string };
+export type ObjAlias = { a: number };
 
 /** Alias target changed. */
 export type AliasTarget = string;
@@ -254,7 +254,7 @@ export interface MarkerI {
 }
 
 /** Interface dropped. */
-export class ImplDropped implements MarkerI {
+export class ImplDropped {
   /** M. */
   m = "";
 }
@@ -303,13 +303,13 @@ export enum EnumString {
 }
 
 /** Const enum to enum. */
-export const enum ConstToEnum {
+export enum ConstToEnum {
   /** A. */
   A = 1,
 }
 
 /** Enum to const enum. */
-export enum EnumToConst {
+export const enum EnumToConst {
   /** A. */
   A = 1,
 }
@@ -784,12 +784,6 @@ export const enum RemovedConstEnum {
   Two = 2,
 }
 
-/** Removed namespace. */
-export namespace RemovedNs {
-  /** A member. */
-  export const member = 1;
-}
-
 /** Removed constant. */
 export const REMOVED_CONST = 1;
 
@@ -967,8 +961,7 @@ export function fnNullable(): string {
 
 /** Overload removed. */
 export function fnOverload(a: string): string;
-export function fnOverload(a: number): number;
-export function fnOverload(a: string | number): string | number {
+export function fnOverload(a: string): string {
   return a;
 }
 
@@ -1076,9 +1069,7 @@ export type HandlerFn = (a: string) => void;
 export class CtorOverload {
   /** Creates from string. */
   constructor(a: string);
-  /** Creates from number. */
-  constructor(a: number);
-  constructor(a: string | number) {
+  constructor(a: string) {
     void a;
   }
 }
@@ -1114,7 +1105,7 @@ export interface IdxRemove {
 /** Index signature type. */
 export interface IdxType {
   /** Index. */
-  [key: string]: number;
+  [key: string]: string;
 }
 
 /** Tuple alias. */
@@ -1126,7 +1117,7 @@ export type TemplateAlias = `${string}-a`;
 /** Call signature. */
 export interface CallSig {
   /** Call. */
-  (a: string): void;
+  (a: number): void;
 }
 
 /** Construct signature. */
