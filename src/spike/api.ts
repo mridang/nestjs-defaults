@@ -760,18 +760,18 @@ export interface IfaceReorder {
 
 /** Class reordered. */
 export class ClassReorder {
-  /** A. */
-  a(): void {}
   /** B. */
   b(): void {}
+  /** A. */
+  a(): void {}
 }
 
 /** Enum reordered. */
 export enum EnumReorderExplicit {
-  /** A. */
-  A = 1,
   /** B. */
   B = 2,
+  /** A. */
+  A = 1,
 }
 
 /** Marker for added impl. */
@@ -781,7 +781,7 @@ export interface ImplMarker {
 }
 
 /** Impl added. */
-export class ImplAdded {
+export class ImplAdded implements ImplMarker {
   /** M. */
   m = "";
 }
@@ -789,11 +789,11 @@ export class ImplAdded {
 /** Explicit public. */
 export class ExplicitPublic {
   /** Run. */
-  run(): void {}
+  public run(): void {}
 }
 
 /** Param readonly array. */
-export function readonlyArrayParam(a: string[]): void {
+export function readonlyArrayParam(a: readonly string[]): void {
   void a;
 }
 
@@ -801,12 +801,19 @@ export function readonlyArrayParam(a: string[]): void {
 export class GetterAdd {
   /** Existing. */
   one = 1;
+
+  /** Added. */
+  get extra(): number {
+    return 2;
+  }
 }
 
 /** Namespace member added. */
 export namespace NsAdd {
   /** One. */
   export const one = 1;
+  /** Extra. */
+  export const extra = 2;
 }
 
 /** Const object grows. */
@@ -815,57 +822,72 @@ export const ConstObjAdd = {
   a: "a",
   /** B. */
   b: "b",
+  /** C. */
+  c: "c",
 } as const;
 
-/** Adds. @param a - first @returns sum */
+/** Adds one number to itself.
+ * @param a - the number
+ * @returns the doubled number
+ */
 export function jsdocParams(a: number): number {
   return a;
 }
 
 /** Callback type. */
-export type FnTypeOptional = (a: string) => void;
+export type FnTypeOptional = (a: string, b?: number) => void;
 
 /** String enum grows. */
 export enum StrEnumAdd {
   /** A. */
   A = "a",
+  /** B. */
+  B = "b",
 }
 
 /** Ctor reorder. */
 export class CtorReorder {
-  /** V. */
-  v: number;
   /** Creates. */
   constructor() {
     this.v = 1;
   }
+  /** V. */
+  v: number;
 }
 
 /** Readonly removed. */
 export class ReadonlyRemovedNum {
   /** Prop. */
-  readonly value: number = 1;
+  value: number = 1;
 }
 
 /** Destructured. */
-export function paramDestructure({ a }: { a: string }): string {
-  return a;
+export function paramDestructure({ a: renamed }: { a: string }): string {
+  return renamed;
 }
 
 /** Promise spelling. */
 export function promiseSpelling(): Promise<string> {
-  return Promise.resolve("");
+  return new Promise((resolve) => resolve(""));
 }
 
 /** Static reorder. */
 export class StaticReorder {
-  /** A. */
-  static a = 1;
   /** B. */
   static b = 2;
+  /** A. */
+  static a = 1;
 }
 
-/** Plain. */
+/**
+ * Plain.
+ *
+ * @remarks Longer notes.
+ * @example
+ * ```ts
+ * extraDocTag();
+ * ```
+ */
 export function extraDocTag(): void {}
 
 /** Opt method. */
@@ -1219,8 +1241,8 @@ export function fnGenerator(): Generator<number> {
 }
 
 /** Return type narrowed. */
-export function fnReturnNarrow(): string | number {
-  return 1;
+export function fnReturnNarrow(): string {
+  return "";
 }
 
 /** Callback param type changed. */
