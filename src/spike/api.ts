@@ -868,42 +868,59 @@ export class StaticReorder {
 /** Plain. */
 export function extraDocTag(): void {}
 
+/** Added function. */
+export function qAddedFn(): void {}
+
+/** Added class. */
+export class QAddedClass {
+  /** V. */
+  v = 1;
+}
+
 /** Opt method. */
 export class QOptMethod {
   /** Run. */
   run(): void {}
+  /** Extra. */
+  extra?(): void;
 }
 
 /** Opt prop. */
 export interface QOptProp {
   /** A. */
   a: string;
+  /** B. */
+  b?: number;
 }
 
 /** Opt param. */
-export function qOptParam(a: string): string {
+export function qOptParam(a: string, b?: number): string {
+  void b;
   return a;
 }
 
 /** Overload add. */
-export function qOverloadAdd(a: string): string {
+export function qOverloadAdd(a: number): number;
+/** Overload add. */
+export function qOverloadAdd(a: string): string;
+export function qOverloadAdd(a: string | number): string | number {
   return a;
 }
 
 /** Member order. */
 export interface QMemberOrder {
-  /** A. */
-  a: string;
   /** B. */
   b: string;
+  /** A. */
+  a: string;
 }
 
 /** Private type. */
 export class QPrivType {
-  private x: string = "";
+  private x: number = 0;
   /** Get. */
   get(): string {
-    return this.x;
+    return String(this.x);
   }
 }
 
@@ -911,26 +928,34 @@ export class QPrivType {
 export class QStaticAdd {
   /** Keep. */
   static keep(): void {}
+  /** Extra. */
+  static extra(): void {}
 }
 
 /** Param widen. */
-export function qParamWiden(a: string): void {
+export function qParamWiden(a: string | number): void {
   void a;
 }
 
 /** Infer return. */
-export function qInferReturn() {
+export function qInferReturn(): string {
   return "a";
 }
 
 /** Readonly drop. */
 export class QReadonlyDrop {
   /** V. */
-  readonly v: number = 1;
+  v: number = 1;
+}
+
+/** Marker. */
+export interface QMarker {
+  /** Run. */
+  run(): void;
 }
 
 /** Impl add. */
-export class QImplAdd {
+export class QImplAdd implements QMarker {
   /** Run. */
   run(): void {}
 }
@@ -939,18 +964,30 @@ export class QImplAdd {
 export abstract class QAbstractConcrete {
   /** One. */
   abstract one(): void;
+  /** Helper. */
+  helper(): void {}
 }
 
 /** Ctor opt. */
 export class QCtorOpt {
   /** Creates. */
-  constructor(public a: string) {}
+  constructor(public a: string, public b?: number) {}
+}
+
+/** Namespace add. */
+export namespace QNsAdd {
+  /** V. */
+  export const v = 1;
 }
 
 /** Getter add. */
 export class QGetterAdd {
   /** Keep. */
   keep = 1;
+  /** Extra. */
+  get extra(): number {
+    return 1;
+  }
 }
 
 /** Parent. */
@@ -960,32 +997,42 @@ export interface QParentOpt {
 }
 
 /** Extends add. */
-export interface QExtendsAdd {
+export interface QExtendsAdd extends QParentOpt {
   /** A. */
   a: string;
 }
 
-/** Deprecation. */
+/**
+ * Deprecation.
+ *
+ * @deprecated Use something else.
+ */
 export function qDeprecated(): void {}
 
 /** Param rename. */
-export function qParamRename(first: string): string {
-  return first;
+export function qParamRename(second: string): string {
+  return second;
 }
 
 /** Priv to prot. */
 export class QPrivToProt {
-  private run(): void {}
+  protected run(): void {}
 }
 
+/** Added const. */
+export const Q_ADDED_CONST = 1;
+
 /** Param default. */
-export function qParamDefault(a: string): string {
+export function qParamDefault(a: string = ""): string {
   return a;
 }
 
+/** Alias add. */
+export type QAliasAdd = string | number;
+
 /** Enum doc. */
 export enum QEnumDoc {
-  /** One. */
+  /** First value. */
   One = 1,
 }
 
