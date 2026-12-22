@@ -180,35 +180,37 @@ export function n23DefaultValue(a: number): number {
 
 
 /** Class whose type parameter constraint is tightened. */
-export class B23Tight<T> {
+export class B23Tight<T extends string> {
   /** Value. */
   v?: T;
 }
 
 
 /** Class that gains a required type parameter. */
-export class B23GainsParam<A> {
+export class B23GainsParam<A, B> {
   /** Value. */
   a?: A;
+  /** Gained. */
+  b?: B;
 }
 
 
 /** Interface whose property becomes readonly. */
 export interface B23Readonly {
   /** Id. */
-  id: string;
+  readonly id: string;
 }
 
 
 /** Enum whose member value changes. */
 export enum B23Color {
   /** Red. */
-  Red = 'red',
+  Red = 'crimson',
 }
 
 
 /** Interface that stops extending another. */
-export interface B23Child extends B23Parent {
+export interface B23Child {
   /** Own. */
   own: number;
 }
@@ -222,16 +224,12 @@ export class B23Setter {
   get value(): number {
     return this.inner;
   }
-
-  set value(v: number) {
-    this.inner = v;
-  }
 }
 
 
 /** Function whose object parameter gains a required member. */
-export function b23Required(o: { a: number }): number {
-  return o.a;
+export function b23Required(o: { a: number; b: number }): number {
+  return o.a + o.b;
 }
 
 
