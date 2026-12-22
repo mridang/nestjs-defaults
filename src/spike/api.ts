@@ -659,48 +659,52 @@ export function nbReturnNarrow(): string | undefined {
 
 /** Private rename. */
 export class PrivRename {
-  private secret = 1;
+  private hidden = 1;
   /** Public. */
   pub(): number {
-    return this.secret;
+    return this.hidden;
   }
 }
 
 /** Body change. */
 export function bodyChange(a: number): number {
-  return a + 1;
+  const b = a * 2;
+  return b - a + 2;
 }
 
 /** Loosen protected. */
 export class LoosenProt {
   /** Run. */
-  protected run(): void {}
+  public run(): void {}
 }
 
 /** Loosen private. */
 export class LoosenPriv {
   /** Run. */
-  private run(): void {}
+  run(): void {}
 }
 
 /** Alias gains defaulted type parameter. */
-export type GenTypeParamDefault = { v: string };
+export type GenTypeParamDefault<T = string> = { v: T };
 
 /** Class gains defaulted type parameter. */
-export class GenClassDefault {
+export class GenClassDefault<T = number> {
   /** V. */
   v = 1;
+  /** W. */
+  w?: T;
 }
 
 /** Function gains defaulted type parameter. */
-export function genFnDefault(a: string): string {
+export function genFnDefault<T = string>(a: string, b?: T): string {
+  void b;
   return a;
 }
 
 /** Method return narrowed. */
 export class MethodReturnNarrow {
   /** Run. */
-  run(): string | number {
+  run(): number {
     return 1;
   }
 }
@@ -708,7 +712,7 @@ export class MethodReturnNarrow {
 /** Method param widened. */
 export class MethodParamWiden {
   /** Run. */
-  run(a: string): void {
+  run(a: string | number): void {
     void a;
   }
 }
@@ -717,45 +721,51 @@ export class MethodParamWiden {
 export class StaticAdd {
   /** Existing. */
   static one(): void {}
+
+  /** Added. */
+  static extra(): void {}
 }
 
 /** Optional method added. */
 export interface OptMethodAdd {
   /** Existing. */
   one(): void;
+  /** Added. */
+  extra?(): void;
 }
 
 /** Rest added. */
-export function restAdd(a: string): void {
+export function restAdd(a: string, ...more: number[]): void {
   void a;
+  void more;
 }
 
 /** Type parameter renamed. */
-export interface RenameTypeParam<T> {
+export interface RenameTypeParam<Item> {
   /** V. */
-  v: T;
+  v: Item;
 }
 
 /** Union reordered. */
-export type UnionReorder = string | number | boolean;
+export type UnionReorder = boolean | string | number;
 
 /** Array spelling. */
-export function arrayForm(a: Array<string>): Array<number> {
+export function arrayForm(a: string[]): number[] {
   return a.map(Number);
 }
 
 /** Members reordered. */
-export type ObjReorder = { a: string; b: number };
+export type ObjReorder = { b: number; a: string };
 
 /** Literal union reordered. */
-export type LiteralReorder = "a" | "b" | "c";
+export type LiteralReorder = "c" | "a" | "b";
 
 /** Interface reordered. */
 export interface IfaceReorder {
-  /** A. */
-  a: string;
   /** B. */
   b: number;
+  /** A. */
+  a: string;
 }
 
 /** Class reordered. */
