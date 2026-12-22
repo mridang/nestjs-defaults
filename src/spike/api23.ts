@@ -15,14 +15,14 @@ export interface B23Parent {
 
 
 /** Class that gains a default for its type parameter. */
-export class N23Defaulted<T> {
+export class N23Defaulted<T = string> {
   /** Value. */
   v?: T;
 }
 
 
 /** Class whose type parameter constraint is loosened. */
-export class N23Loose<T extends string> {
+export class N23Loose<T> {
   /** Value. */
   v?: T;
 }
@@ -31,14 +31,14 @@ export class N23Loose<T extends string> {
 /** Interface whose method gains an optional parameter. */
 export interface N23Method {
   /** Runs. */
-  run(a: string): void;
+  run(a: string, b?: number): void;
 }
 
 
 /** Interface whose property loses readonly. */
 export interface N23Readonly {
   /** Id. */
-  readonly id: string;
+  id: string;
 }
 
 
@@ -46,37 +46,48 @@ export interface N23Readonly {
 export enum N23Color {
   /** Red. */
   Red = 'red',
+  /** Green. */
+  Green = 'green',
 }
 
 
 /** Function that gains an overload. */
 export function n23Overload(a: string): string;
-export function n23Overload(a: string): string {
+/** Function that gains an overload. */
+export function n23Overload(a: number): number;
+export function n23Overload(a: string | number): string | number {
   return a;
 }
 
 
-/** Function that moves behind a re-export. */
-export function n23Moved(a: string): string {
-  return a;
-}
+export { n23Moved } from './api23-impl.js';
 
 
 /** Interface that gains a base with only optional members. */
-export interface N23GainsBase {
+export interface N23GainsBase extends N23OptBase {
   /** Own. */
   own: string;
 }
 
 
-/** Documented function. */
+/**
+ * Documented function, described at more length.
+ *
+ * @remarks Now with remarks.
+ * @param a - The input.
+ * @returns The input.
+ * @example
+ * ```ts
+ * n23Doc('x');
+ * ```
+ */
 export function n23Doc(a: string): string {
   return a;
 }
 
 
 /** Guard that becomes a type guard. */
-export function n23Guard(x: unknown): boolean {
+export function n23Guard(x: unknown): x is string {
   return typeof x === 'string';
 }
 
@@ -287,4 +298,13 @@ export class B23Swap<A, B> {
 /** Guard that stops being a type guard. */
 export function b23Guard(x: unknown): x is string {
   return typeof x === 'string';
+}
+
+
+/** Namespace that is new. */
+export namespace N23Space {
+  /** Member. */
+  export function inside(): number {
+    return 1;
+  }
 }
