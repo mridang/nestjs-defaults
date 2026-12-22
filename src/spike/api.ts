@@ -564,27 +564,54 @@ export interface MethodToProp {
   run(): void;
 }
 
+/** Added function. */
+export function addedFn(): void {}
+
 /** Optional param to add. */
-export function nbOptionalParam(a: string): void {
+export function nbOptionalParam(a: string, b?: number): void {
   void a;
+  void b;
 }
 
 /** Default param to add. */
-export function nbDefaultParam(a: string): void {
+export function nbDefaultParam(a: string, b = 1): void {
   void a;
+  void b;
 }
 
-/** Old doc. */
+/** Added class. */
+export class AddedClass {
+  /** A. */
+  a = 1;
+}
+
+/** Added interface. */
+export interface AddedInterface {
+  /** A. */
+  a: string;
+}
+
+/** Added enum. */
+export enum AddedEnum {
+  /** A. */
+  A,
+}
+
+/** Added type alias. */
+export type AddedAlias = string;
+
+/** New doc that explains much more than before. */
 export function nbDocOnly(): void {}
 
 /** Param renamed. */
-export function nbParamRename(oldName: string): void {
-  void oldName;
+export function nbParamRename(newName: string): void {
+  void newName;
 }
 
 /** Overload to add. */
 export function nbOverloadAdd(a: string): string;
-export function nbOverloadAdd(a: string): string {
+export function nbOverloadAdd(a: number): number;
+export function nbOverloadAdd(a: string | number): string | number {
   return a;
 }
 
@@ -592,25 +619,33 @@ export function nbOverloadAdd(a: string): string {
 export interface NbOptionalMember {
   /** Existing. */
   a: string;
+  /** New optional. */
+  b?: string;
 }
 
 /** Enum member to add. */
 export enum NbEnumAdd {
   /** A. */
   A = 1,
+  /** B. */
+  B = 2,
 }
 
-/** To deprecate. */
+/**
+ * To deprecate.
+ *
+ * @deprecated Use something else.
+ */
 export function nbDeprecate(): void {}
 
 /** Readonly removed. */
 export class NbReadonlyRemoved {
   /** Prop. */
-  readonly value = 1;
+  value = 1;
 }
 
 /** Required param to optional. */
-export function nbRequiredToOptional(a: string, b: number): void {
+export function nbRequiredToOptional(a: string, b?: number): void {
   void a;
   void b;
 }
@@ -618,11 +653,11 @@ export function nbRequiredToOptional(a: string, b: number): void {
 /** Abstract to concrete. */
 export abstract class NbAbstractToConcrete {
   /** Method. */
-  abstract run(): void;
+  run(): void {}
 }
 
 /** Param widened. */
-export function nbParamWiden(a: string): void {
+export function nbParamWiden(a: string | number): void {
   void a;
 }
 
@@ -630,30 +665,47 @@ export function nbParamWiden(a: string): void {
 export class NbMethodAdd {
   /** Existing. */
   a(): void {}
+
+  /** Added. */
+  b(): void {}
 }
 
 /** Generic default to add. */
-export interface NbGenericDefault<T> {
+export interface NbGenericDefault<T, U = string> {
   /** V. */
   v: T;
+  /** U. */
+  u?: U;
+}
+
+/** Added constant. */
+export const ADDED_CONST = 1;
+
+/** Added namespace. */
+export namespace AddedNs {
+  /** Member. */
+  export const m = 1;
 }
 
 /** Optional property made optional-readonly. */
 export interface NbOptionalProp {
   /** Existing. */
   a?: string;
+  /** Added optional. */
+  b?: number;
 }
 
 /** Class with new optional ctor param. */
 export class NbCtorOptional {
   /** Creates. */
-  constructor(a: string) {
+  constructor(a: string, b?: number) {
     void a;
+    void b;
   }
 }
 
 /** Return narrowed to subtype. */
-export function nbReturnNarrow(): string | undefined {
+export function nbReturnNarrow(): string {
   return "";
 }
 
