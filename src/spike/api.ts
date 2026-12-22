@@ -353,47 +353,42 @@ export class ClassToInterface {
 /** Moved symbol (top level). */
 export function movedFn(): void {}
 
-/** Removed. */
-export function qBrkRemoved(): void {}
-
 /** Brk method. */
 export class QBrkMethod {
   /** Keep. */
   keep(): void {}
-  /** Gone. */
-  gone(): void {}
 }
 
 /** Req param. */
-export function qBrkReqParam(a: string): void {
-  void a;
-}
-
-/** Param gone. */
-export function qBrkParamGone(a: string, b: number): void {
+export function qBrkReqParam(a: string, b: number): void {
   void a;
   void b;
 }
 
+/** Param gone. */
+export function qBrkParamGone(a: string): void {
+  void a;
+}
+
 /** Brk return. */
-export function qBrkReturn(): string {
-  return "";
+export function qBrkReturn(): number {
+  return 1;
 }
 
 /** Opt req. */
 export interface QBrkOptReq {
   /** V. */
-  v?: string;
+  v: string;
 }
 
 /** Prop type. */
 export interface QBrkPropType {
   /** V. */
-  v: string;
+  v: number;
 }
 
 /** Brk abstract. */
-export class QBrkAbstract {
+export abstract class QBrkAbstract {
   /** Run. */
   run(): void {}
 }
@@ -402,35 +397,36 @@ export class QBrkAbstract {
 export enum QBrkEnum {
   /** One. */
   One = 1,
-  /** Two. */
-  Two = 2,
 }
 
 /** Iface req. */
 export interface QBrkIfaceReq {
   /** A. */
   a: string;
+  /** B. */
+  b: string;
 }
 
 /** Brk private. */
 export class QBrkPriv {
-  /** V. */
-  v = 1;
+  private v = 1;
+  /** Other. */
+  other(): number {
+    return this.v;
+  }
 }
 
 /** Brk static. */
 export class QBrkStatic {
   /** Keep. */
   static keep(): void {}
-  /** Gone. */
-  static gone(): void {}
 }
 
 /** Brk union. */
-export type QBrkUnion = "a" | "b" | "c";
+export type QBrkUnion = "a" | "b";
 
 /** Brk constraint. */
-export function qBrkConstraint<T>(a: T): T {
+export function qBrkConstraint<T extends string>(a: T): T {
   return a;
 }
 
@@ -441,34 +437,34 @@ export class QBrkBase {
 }
 
 /** Child. */
-export class QBrkParent extends QBrkBase {}
+export class QBrkParent {}
 
 /** Opt to req. */
-export function qBrkOptToReq(a?: string): void {
+export function qBrkOptToReq(a: string): void {
   void a;
 }
 
 /** Enum val. */
 export enum QBrkEnumVal {
   /** A. */
-  A = 1,
+  A = 5,
 }
 
 /** Brk const. */
-export const Q_BRK_CONST: string = "a";
+export const Q_BRK_CONST: number = 1;
 
 /** Brk getter. */
 export class QBrkGetter {
   /** Value. */
-  get value(): string {
-    return "";
+  get value(): number {
+    return 1;
   }
 }
 
 /** Staticize. */
 export class QBrkStaticize {
   /** Run. */
-  run(): void {}
+  static run(): void {}
 }
 
 /** Visibility public to private. */
